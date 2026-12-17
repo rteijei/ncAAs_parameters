@@ -145,11 +145,6 @@ only if at least one atom type is lower case (GAFF2). **The test is
 case-sensitive**, because GAFF2 `c` and ff19SB `C` are different types that
 coexist in the same file.
 
-**A zeroed term is worse than a missing one.** parmchk2 writes terms it cannot
-assign with a zero force constant and an `ATTN` marker. tleap loads the real
-published value, then overwrites it with zero, and the build succeeds. Stage 06
-reads the finished frcmod back and aborts if any `ATTN` line survived.
-
 **`resp` has a hard ceiling of 99,999 ESP grid points.** The count sits in a
 five-character Fortran field; at 100,000 it overflows into the adjacent field
 and corrupts the atom count without erroring. Stage 03 predicts the count
@@ -162,21 +157,6 @@ residue keeps its ff19SB CMAP. That is the documented mixed route and it is
 correct — but it belongs in your methods section, because it is the first thing
 a reviewer who knows ff19SB will ask about. Typing CA as `XC` *without*
 supplying a CMAP would leave the backbone with no phi/psi potential at all.
-
-**Never apply a fixed threshold to a soft coordinate.** This caught us five
-separate times. Whether an angle has "moved too much" depends on its own
-stiffness: a soft angle explores several degrees at room temperature while a
-stiff bond moves by hundredths of an Angstrom. Stage 07 derives every tolerance
-from the force constant in the topology as `sqrt(kT/2k)`, and tests drift as a
-slope against its own standard error with the autocorrelation time folded in.
-Two of the six residues were falsely failed by fixed thresholds before this
-was fixed.
-
-**Compare against the force field's own minimum, not the tabulated values.**
-The `req` and `theta_eq` in a parameter file are not the geometry the force
-field produces — competing terms displace coordinates from their tabulated
-minima, by several degrees in a crowded substituent. Measure the reference by
-unrestrained minimisation.
 
 ---
 

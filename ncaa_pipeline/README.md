@@ -77,7 +77,7 @@ METHOD="B3LYP/6-31G*"
 
 Leave the method alone unless you know why you are changing it (see below).
 
-### Stage 04 — the one that needs real thought
+### Stage 04
 
 ```bash
 SIDECHAIN_RENAME="CG:C HB2:H ..."   # atom -> element, in traversal order
@@ -135,7 +135,7 @@ Do not "improve" the ESP level.
 
 ---
 
-## Things that will bite you
+## Other important details
 
 **The frcmod overrides the force field.** Any term in a `.frcmod` replaces the
 matching parameter in whatever was loaded beneath it, silently. parmchk2
